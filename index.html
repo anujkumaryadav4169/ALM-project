@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ALM | Smart Audio Intelligence</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <nav>
+        <div class="logo">ALM Project</div>
+        <div id="nav-actions">
+            <button class="btn btn-primary" onclick="showLogin()">Login</button>
+        </div>
+    </nav>
+
+    <section id="landing-page">
+        <p style="color: var(--accent-blue); font-weight: 700; letter-spacing: 1px; margin-bottom: 15px;">NEXT-GEN AUDIO AI</p>
+        <h1>Smart Analysis for <br><span>Every Sound.</span></h1>
+        <p style="color: var(--text-muted); max-width: 600px; font-size: 1.1rem; margin-bottom: 40px;">
+            Professional tools to denoise audio, identify environments, and extract insights with precision.
+        </p>
+        <button class="btn btn-primary" style="padding: 15px 40px;" onclick="showLogin()">Try the Playground</button>
+    </section>
+
+    <section id="user-dashboard" class="hidden container">
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;">
+            <button class="btn btn-back" onclick="goBack()">← Back to Home</button>
+            <h2 style="color: var(--accent-blue);">User Playground</h2>
+        </div>
+        
+        <div class="grid-layout">
+            <div class="card upload-box" onclick="document.getElementById('file-input').click()">
+                <div style="font-size: 3.5rem; margin-bottom: 15px;">📁</div>
+                <h3>Upload Audio File</h3>
+                <p style="color: var(--text-muted); margin-top: 5px;">WAV, MP3, FLAC (Max 50MB)</p>
+                <input type="file" id="file-input" hidden onchange="handleProcess(this)">
+            </div>
+
+            <div class="card chat-window">
+                <h4 style="margin-bottom: 20px;">AI Analysis Report</h4>
+                <div class="chat-box" id="chat-box">
+                    <div class="msg msg-ai">Welcome! Please upload an audio file to start real-time analysis.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="trainer-dashboard" class="hidden container">
+        <button class="btn btn-back" onclick="goBack()">← Back to Home</button>
+        <div class="card">
+            <h2 style="margin-bottom: 10px;">Trainer Console</h2>
+            <p style="color: var(--text-muted); margin-bottom: 30px;">Verify and correct AI predictions to improve model accuracy.</p>
+            
+            <div class="card trainer-card">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 20px;">
+                    <strong>ID: #SAMPLE_9921</strong>
+                    <span style="color: var(--accent-blue); font-weight: bold;">Confidence: 62%</span>
+                </div>
+                <div style="background: #f1f5f9; height: 50px; border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-bottom: 20px;">
+                    [ 🔊 Waveform Audio Placeholder ]
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                    <div>
+                        <label style="font-size: 0.85rem; color: var(--text-muted);">AI Predicted</label>
+                        <p style="font-weight: 600; margin-top: 5px;">Rain & Storm</p>
+                    </div>
+                    <div>
+                        <label style="font-size: 0.85rem; color: var(--text-muted);">Correct Label</label>
+                        <input type="text" placeholder="Type correction..." style="width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 8px; margin-top: 5px;">
+                    </div>
+                </div>
+                <button class="btn btn-primary" style="margin-top: 25px; width: 100%;">Submit & Sync Model</button>
+            </div>
+        </div>
+    </section>
+
+    <div id="login-modal" class="hidden" style="position: fixed; inset: 0; background: rgba(15, 23, 42, 0.4); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; z-index: 2000;">
+        <div class="card" style="width: 380px; text-align: center;">
+            <h2 style="margin-bottom: 30px;">Choose View</h2>
+            <button class="btn btn-primary" style="width: 100%; margin-bottom: 15px;" onclick="navigate('user')">User Dashboard</button>
+            <button class="btn" style="width: 100%; border: 1px solid var(--accent-blue); color: var(--accent-blue);" onclick="navigate('trainer')">Trainer Dashboard</button>
+            <button class="btn" style="margin-top: 15px; color: var(--text-muted);" onclick="hideLogin()">Cancel</button>
+        </div>
+    </div>
+
+    <script>
+        function showLogin() { document.getElementById('login-modal').classList.remove('hidden'); }
+        function hideLogin() { document.getElementById('login-modal').classList.add('hidden'); }
+
+        function navigate(role) {
+            document.getElementById('landing-page').classList.add('hidden');
+            document.getElementById('login-modal').classList.add('hidden');
+            document.getElementById('nav-actions').classList.add('hidden');
+            
+            if(role === 'user') {
+                document.getElementById('user-dashboard').classList.remove('hidden');
+            } else {
+                document.getElementById('trainer-dashboard').classList.remove('hidden');
+            }
+        }
+
+        function goBack() {
+            document.getElementById('user-dashboard').classList.add('hidden');
+            document.getElementById('trainer-dashboard').classList.add('hidden');
+            document.getElementById('landing-page').classList.remove('hidden');
+            document.getElementById('nav-actions').classList.remove('hidden');
+        }
+
+        function handleProcess(input) {
+            if(!input.files[0]) return;
+            const chat = document.getElementById('chat-box');
+            
+            const userMsg = document.createElement('div');
+            userMsg.className = 'msg msg-user';
+            userMsg.innerText = `Uploaded: ${input.files[0].name}`;
+            chat.appendChild(userMsg);
+
+            setTimeout(() => {
+                const aiMsg = document.createElement('div');
+                aiMsg.className = 'msg msg-ai';
+                aiMsg.innerHTML = `<strong>Result:</strong><br>Denoising complete. <br>Detected: **Street Crowd** with background music.`;
+                chat.appendChild(aiMsg);
+                chat.scrollTop = chat.scrollHeight;
+            }, 1500);
+        }
+    </script>
+</body>
+</html>
