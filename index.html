@@ -1,131 +1,563 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>ALM | Smart Audio Intelligence</title>
-    <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
-</head>
-<body>
-
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
     <nav>
-        <div class="logo">ALM Project</div>
-        <div id="nav-actions">
-            <button class="btn btn-primary" onclick="showLogin()">Login</button>
-        </div>
+      <div class="logo">ALM Project</div>
+      <div id="nav-actions">
+        <button class="btn btn-primary" onclick="showLogin()">Login</button>
+      </div>
     </nav>
 
-    <section id="landing-page">
-        <p style="color: var(--accent-blue); font-weight: 700; letter-spacing: 1px; margin-bottom: 15px;">NEXT-GEN AUDIO AI</p>
-        <h1>Smart Analysis for <br><span>Every Sound.</span></h1>
-        <p style="color: var(--text-muted); max-width: 600px; font-size: 1.1rem; margin-bottom: 40px;">
-            Professional tools to denoise audio, identify environments, and extract insights with precision.
+    <section id="landing-page" class="landing-page-extended">
+      <!-- Hero Section -->
+      <div class="hero-section">
+        <p
+          style="
+            color: var(--accent-blue);
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+          "
+        >
+          ✨ NEXT-GEN AUDIO AI
         </p>
-        <button class="btn btn-primary" style="padding: 15px 40px;" onclick="showLogin()">Try the Playground</button>
+        <h1 class="hero-title">
+          Smart Analysis for <br /><span>Every Sound.</span>
+        </h1>
+        <p
+          style="
+            color: var(--text-muted);
+            max-width: 600px;
+            font-size: 1.1rem;
+            margin-bottom: 40px;
+          "
+        >
+          Professional tools to denoise audio, identify environments, and
+          extract insights with precision. Powered by advanced machine learning.
+        </p>
+        <button
+          class="btn btn-primary btn-hero"
+          style="padding: 16px 45px; font-size: 1rem"
+          onclick="showLogin()"
+        >
+          Try the Playground →
+        </button>
+      </div>
+
+      <!-- Features Section -->
+      <div class="features-section">
+        <h2
+          style="
+            text-align: center;
+            margin-bottom: 50px;
+            font-size: 2.2rem;
+            color: var(--text-dark);
+          "
+        >
+          Powerful Features
+        </h2>
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon">🎵</div>
+            <h3>Audio Denoising</h3>
+            <p>
+              Remove background noise and enhance clarity with AI-powered
+              denoising technology.
+            </p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🎯</div>
+            <h3>Environment Detection</h3>
+            <p>
+              Automatically identify locations and environments from audio
+              signals.
+            </p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">📊</div>
+            <h3>Real-time Analysis</h3>
+            <p>
+              Get instant insights and detailed reports on audio
+              characteristics.
+            </p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🔒</div>
+            <h3>Secure & Private</h3>
+            <p>
+              Your audio data is processed securely with enterprise-grade
+              encryption.
+            </p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">⚡</div>
+            <h3>Lightning Fast</h3>
+            <p>
+              Process files up to 50MB in seconds with our optimized
+              infrastructure.
+            </p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🤖</div>
+            <h3>ML-Powered</h3>
+            <p>
+              State-of-the-art machine learning models for accurate predictions.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- How It Works Section -->
+      <div class="how-it-works-section">
+        <h2
+          style="
+            text-align: center;
+            margin-bottom: 50px;
+            font-size: 2.2rem;
+            color: var(--text-dark);
+          "
+        >
+          How It Works
+        </h2>
+        <div class="steps-container">
+          <div class="step-card">
+            <div class="step-number">1</div>
+            <h3>Upload</h3>
+            <p>Drag & drop or select your audio file</p>
+          </div>
+          <div class="step-divider">→</div>
+          <div class="step-card">
+            <div class="step-number">2</div>
+            <h3>Process</h3>
+            <p>AI analyzes your audio in real-time</p>
+          </div>
+          <div class="step-divider">→</div>
+          <div class="step-card">
+            <div class="step-number">3</div>
+            <h3>Insights</h3>
+            <p>Get detailed reports and analytics</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stats Section -->
+      <div class="stats-section">
+        <div class="stat-item">
+          <div class="stat-number">10M+</div>
+          <div class="stat-text">Audio Files Processed</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">99.9%</div>
+          <div class="stat-text">Accuracy Rate</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">24/7</div>
+          <div class="stat-text">Always Available</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">50k+</div>
+          <div class="stat-text">Active Users</div>
+        </div>
+      </div>
+
+      <!-- Testimonials Section -->
+      <div class="testimonials-section">
+        <h2
+          style="
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 2.2rem;
+            color: var(--text-dark);
+          "
+        >
+          What Users Say
+        </h2>
+        <div class="testimonials-grid">
+          <div class="testimonial-card">
+            <div style="color: var(--accent-blue); margin-bottom: 10px">
+              ⭐⭐⭐⭐⭐
+            </div>
+            <p
+              style="
+                color: var(--text-muted);
+                margin-bottom: 15px;
+                line-height: 1.6;
+              "
+            >
+              "Amazing quality! The denoising feature is incredibly accurate and
+              saves me hours of manual work."
+            </p>
+            <div style="font-weight: 600; color: var(--text-dark)">
+              Sarah Johnson
+            </div>
+            <div style="font-size: 0.85rem; color: var(--text-muted)">
+              Podcast Producer
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <div style="color: var(--accent-blue); margin-bottom: 10px">
+              ⭐⭐⭐⭐⭐
+            </div>
+            <p
+              style="
+                color: var(--text-muted);
+                margin-bottom: 15px;
+                line-height: 1.6;
+              "
+            >
+              "Best investment for our audio editing workflow. Worth every
+              penny!"
+            </p>
+            <div style="font-weight: 600; color: var(--text-dark)">
+              Mike Chen
+            </div>
+            <div style="font-size: 0.85rem; color: var(--text-muted)">
+              Audio Engineer
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <div style="color: var(--accent-blue); margin-bottom: 10px">
+              ⭐⭐⭐⭐⭐
+            </div>
+            <p
+              style="
+                color: var(--text-muted);
+                margin-bottom: 15px;
+                line-height: 1.6;
+              "
+            >
+              "Fast, reliable, and incredibly intuitive. My go-to tool for audio
+              analysis."
+            </p>
+            <div style="font-weight: 600; color: var(--text-dark)">
+              Emma Davis
+            </div>
+            <div style="font-size: 0.85rem; color: var(--text-muted)">
+              Music Producer
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CTA Section -->
+      <div class="cta-section">
+        <h2>Ready to Transform Your Audio?</h2>
+        <p>Start analyzing audio files in seconds. No credit card required.</p>
+        <button
+          class="btn btn-primary btn-cta"
+          style="padding: 16px 45px; font-size: 1rem"
+          onclick="showLogin()"
+        >
+          Get Started Free →
+        </button>
+      </div>
     </section>
 
     <section id="user-dashboard" class="hidden container">
-        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;">
-            <button class="btn btn-back" onclick="goBack()">← Back to Home</button>
-            <h2 style="color: var(--accent-blue);">User Playground</h2>
+      <div
+        style="
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          margin-bottom: 30px;
+        "
+      >
+        <div>
+          <button class="btn btn-back" onclick="goBack()">
+            ← Back to Home
+          </button>
+          <h2 style="color: var(--text-dark); font-size: 2.2rem">
+            Audio Playground
+          </h2>
+          <p style="color: var(--text-muted); margin-top: 5px">
+            Analyze, denoise, and extract insights from your audio
+          </p>
         </div>
-        
-        <div class="grid-layout">
-            <div class="card upload-box" onclick="document.getElementById('file-input').click()">
-                <div style="font-size: 3.5rem; margin-bottom: 15px;">📁</div>
-                <h3>Upload Audio File</h3>
-                <p style="color: var(--text-muted); margin-top: 5px;">WAV, MP3, FLAC (Max 50MB)</p>
-                <input type="file" id="file-input" hidden onchange="handleProcess(this)">
-            </div>
+        <div style="text-align: right">
+          <div style="font-size: 2.5rem">👋</div>
+          <p
+            style="color: var(--text-muted); font-size: 0.9rem; margin-top: 5px"
+          >
+            Welcome back!
+          </p>
+        </div>
+      </div>
 
-            <div class="card chat-window">
-                <h4 style="margin-bottom: 20px;">AI Analysis Report</h4>
-                <div class="chat-box" id="chat-box">
-                    <div class="msg msg-ai">Welcome! Please upload an audio file to start real-time analysis.</div>
-                </div>
-            </div>
+      <!-- Stats Row -->
+      <div class="stats-grid" style="margin-bottom: 30px">
+        <div class="stat-card">
+          <div class="stat-label">Files Processed</div>
+          <div class="stat-value">12</div>
         </div>
+        <div class="stat-card">
+          <div class="stat-label">Total Duration</div>
+          <div class="stat-value">2h 34m</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Avg Accuracy</div>
+          <div class="stat-value">94%</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Last Used</div>
+          <div class="stat-value">Today</div>
+        </div>
+      </div>
+
+      <div class="grid-layout">
+        <div style="display: flex; flex-direction: column; gap: 25px">
+          <div
+            class="card upload-box"
+            onclick="document.getElementById('file-input').click()"
+          >
+            <div style="font-size: 3.5rem; margin-bottom: 15px">📁</div>
+            <h3>Upload Audio File</h3>
+            <p style="color: var(--text-muted); margin-top: 5px">
+              WAV, MP3, FLAC (Max 50MB)
+            </p>
+            <input
+              type="file"
+              id="file-input"
+              hidden
+              onchange="handleProcess(this)"
+            />
+          </div>
+
+          <!-- Quick Actions -->
+          <div class="card">
+            <h4 style="margin-bottom: 15px; color: var(--text-dark)">
+              Quick Actions
+            </h4>
+            <div style="display: flex; gap: 10px; flex-direction: column">
+              <button class="quick-action-btn">🎙️ Record Audio</button>
+              <button class="quick-action-btn">📝 Batch Process</button>
+              <button class="quick-action-btn">⚙️ Advanced Settings</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card chat-window">
+          <div
+            style="
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+              margin-bottom: 15px;
+            "
+          >
+            <h4>AI Analysis Report</h4>
+            <span
+              style="
+                font-size: 0.8rem;
+                background: var(--accent-light);
+                color: var(--accent-blue);
+                padding: 4px 10px;
+                border-radius: 20px;
+              "
+              >Real-time</span
+            >
+          </div>
+          <div class="chat-box" id="chat-box">
+            <div class="msg msg-ai">
+              Welcome! Please upload an audio file to start real-time analysis.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent Files -->
+      <div style="margin-top: 25px">
+        <h4 style="margin-bottom: 15px; color: var(--text-dark)">
+          Recent Analyses
+        </h4>
+        <div id="recent-files" style="display: grid; gap: 12px">
+          <div class="recent-file-item">
+            <span style="font-weight: 500">meeting_2025.mp3</span>
+            <span style="font-size: 0.85rem; color: var(--text-muted)"
+              >2 hours ago</span
+            >
+          </div>
+          <div class="recent-file-item">
+            <span style="font-weight: 500">ambient_sounds.wav</span>
+            <span style="font-size: 0.85rem; color: var(--text-muted)"
+              >Yesterday</span
+            >
+          </div>
+          <div class="recent-file-item">
+            <span style="font-weight: 500">podcast_episode_5.flac</span>
+            <span style="font-size: 0.85rem; color: var(--text-muted)"
+              >3 days ago</span
+            >
+          </div>
+        </div>
+      </div>
     </section>
 
     <section id="trainer-dashboard" class="hidden container">
-        <button class="btn btn-back" onclick="goBack()">← Back to Home</button>
-        <div class="card">
-            <h2 style="margin-bottom: 10px;">Trainer Console</h2>
-            <p style="color: var(--text-muted); margin-bottom: 30px;">Verify and correct AI predictions to improve model accuracy.</p>
-            
-            <div class="card trainer-card">
-                <div style="display: flex; justify-content: space-between; margin-bottom: 20px;">
-                    <strong>ID: #SAMPLE_9921</strong>
-                    <span style="color: var(--accent-blue); font-weight: bold;">Confidence: 62%</span>
-                </div>
-                <div style="background: #f1f5f9; height: 50px; border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-bottom: 20px;">
-                    [ 🔊 Waveform Audio Placeholder ]
-                </div>
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
-                    <div>
-                        <label style="font-size: 0.85rem; color: var(--text-muted);">AI Predicted</label>
-                        <p style="font-weight: 600; margin-top: 5px;">Rain & Storm</p>
-                    </div>
-                    <div>
-                        <label style="font-size: 0.85rem; color: var(--text-muted);">Correct Label</label>
-                        <input type="text" placeholder="Type correction..." style="width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 8px; margin-top: 5px;">
-                    </div>
-                </div>
-                <button class="btn btn-primary" style="margin-top: 25px; width: 100%;">Submit & Sync Model</button>
+      <button class="btn btn-back" onclick="goBack()">← Back to Home</button>
+      <div class="card">
+        <h2 style="margin-bottom: 10px">Trainer Console</h2>
+        <p style="color: var(--text-muted); margin-bottom: 30px">
+          Verify and correct AI predictions to improve model accuracy.
+        </p>
+
+        <div class="card trainer-card">
+          <div
+            style="
+              display: flex;
+              justify-content: space-between;
+              margin-bottom: 20px;
+            "
+          >
+            <strong>ID: #SAMPLE_9921</strong>
+            <span style="color: var(--accent-blue); font-weight: bold"
+              >Confidence: 62%</span
+            >
+          </div>
+          <div
+            style="
+              background: #f1f5f9;
+              height: 50px;
+              border-radius: 10px;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              margin-bottom: 20px;
+            "
+          >
+            [ 🔊 Waveform Audio Placeholder ]
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px">
+            <div>
+              <label style="font-size: 0.85rem; color: var(--text-muted)"
+                >AI Predicted</label
+              >
+              <p style="font-weight: 600; margin-top: 5px">Rain & Storm</p>
             </div>
+            <div>
+              <label style="font-size: 0.85rem; color: var(--text-muted)"
+                >Correct Label</label
+              >
+              <input
+                type="text"
+                placeholder="Type correction..."
+                style="
+                  width: 100%;
+                  padding: 10px;
+                  border: 1px solid var(--border);
+                  border-radius: 8px;
+                  margin-top: 5px;
+                "
+              />
+            </div>
+          </div>
+          <button class="btn btn-primary" style="margin-top: 25px; width: 100%">
+            Submit & Sync Model
+          </button>
         </div>
+      </div>
     </section>
 
-    <div id="login-modal" class="hidden" style="position: fixed; inset: 0; background: rgba(15, 23, 42, 0.4); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; z-index: 2000;">
-        <div class="card" style="width: 380px; text-align: center;">
-            <h2 style="margin-bottom: 30px;">Choose View</h2>
-            <button class="btn btn-primary" style="width: 100%; margin-bottom: 15px;" onclick="navigate('user')">User Dashboard</button>
-            <button class="btn" style="width: 100%; border: 1px solid var(--accent-blue); color: var(--accent-blue);" onclick="navigate('trainer')">Trainer Dashboard</button>
-            <button class="btn" style="margin-top: 15px; color: var(--text-muted);" onclick="hideLogin()">Cancel</button>
-        </div>
+    <div
+      id="login-modal"
+      class="hidden"
+      style="
+        position: fixed;
+        inset: 0;
+        background: rgba(15, 23, 42, 0.4);
+        backdrop-filter: blur(4px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 2000;
+      "
+    >
+      <div class="card" style="width: 380px; text-align: center">
+        <h2 style="margin-bottom: 30px">Choose View</h2>
+        <button
+          class="btn btn-primary"
+          style="width: 100%; margin-bottom: 15px"
+          onclick="navigate('user')"
+        >
+          User Dashboard
+        </button>
+        <button
+          class="btn"
+          style="
+            width: 100%;
+            border: 1px solid var(--accent-blue);
+            color: var(--accent-blue);
+          "
+          onclick="navigate('trainer')"
+        >
+          Trainer Dashboard
+        </button>
+        <button
+          class="btn"
+          style="margin-top: 15px; color: var(--text-muted)"
+          onclick="hideLogin()"
+        >
+          Cancel
+        </button>
+      </div>
     </div>
 
     <script>
-        function showLogin() { document.getElementById('login-modal').classList.remove('hidden'); }
-        function hideLogin() { document.getElementById('login-modal').classList.add('hidden'); }
+      function showLogin() {
+        document.getElementById("login-modal").classList.remove("hidden");
+      }
+      function hideLogin() {
+        document.getElementById("login-modal").classList.add("hidden");
+      }
 
-        function navigate(role) {
-            document.getElementById('landing-page').classList.add('hidden');
-            document.getElementById('login-modal').classList.add('hidden');
-            document.getElementById('nav-actions').classList.add('hidden');
-            
-            if(role === 'user') {
-                document.getElementById('user-dashboard').classList.remove('hidden');
-            } else {
-                document.getElementById('trainer-dashboard').classList.remove('hidden');
-            }
+      function navigate(role) {
+        document.getElementById("landing-page").classList.add("hidden");
+        document.getElementById("login-modal").classList.add("hidden");
+        document.getElementById("nav-actions").classList.add("hidden");
+
+        if (role === "user") {
+          document.getElementById("user-dashboard").classList.remove("hidden");
+        } else {
+          document
+            .getElementById("trainer-dashboard")
+            .classList.remove("hidden");
         }
+      }
 
-        function goBack() {
-            document.getElementById('user-dashboard').classList.add('hidden');
-            document.getElementById('trainer-dashboard').classList.add('hidden');
-            document.getElementById('landing-page').classList.remove('hidden');
-            document.getElementById('nav-actions').classList.remove('hidden');
-        }
+      function goBack() {
+        document.getElementById("user-dashboard").classList.add("hidden");
+        document.getElementById("trainer-dashboard").classList.add("hidden");
+        document.getElementById("landing-page").classList.remove("hidden");
+        document.getElementById("nav-actions").classList.remove("hidden");
+      }
 
-        function handleProcess(input) {
-            if(!input.files[0]) return;
-            const chat = document.getElementById('chat-box');
-            
-            const userMsg = document.createElement('div');
-            userMsg.className = 'msg msg-user';
-            userMsg.innerText = `Uploaded: ${input.files[0].name}`;
-            chat.appendChild(userMsg);
+      function handleProcess(input) {
+        if (!input.files[0]) return;
+        const chat = document.getElementById("chat-box");
 
-            setTimeout(() => {
-                const aiMsg = document.createElement('div');
-                aiMsg.className = 'msg msg-ai';
-                aiMsg.innerHTML = `<strong>Result:</strong><br>Denoising complete. <br>Detected: **Street Crowd** with background music.`;
-                chat.appendChild(aiMsg);
-                chat.scrollTop = chat.scrollHeight;
-            }, 1500);
-        }
+        const userMsg = document.createElement("div");
+        userMsg.className = "msg msg-user";
+        userMsg.innerText = `Uploaded: ${input.files[0].name}`;
+        chat.appendChild(userMsg);
+
+        setTimeout(() => {
+          const aiMsg = document.createElement("div");
+          aiMsg.className = "msg msg-ai";
+          aiMsg.innerHTML = `<strong>Result:</strong><br>Denoising complete. <br>Detected: **Street Crowd** with background music.`;
+          chat.appendChild(aiMsg);
+          chat.scrollTop = chat.scrollHeight;
+        }, 1500);
+      }
     </script>
-</body>
+  </body>
 </html>
